@@ -1,142 +1,334 @@
+/*
+ * FaceLockingServo — ESP8266 MQTT servo driver
+ * Must match config/mqtt.json on the PC.
+ *
+ * WIRING (3-wire servo):
+ *   RED    -> 5V external supply (+)
+ *   BROWN  -> ESP GND
+ *   ORANGE -> D5 (GPIO14) signal ONLY
+ *
+ * Arduino IDE: Board = NodeMCU 1.0 or Generic ESP8266
+ * Libraries: PubSubClient, Servo (ESP8266)
+ */
 #include <ESP8266WiFi.h>
-#include <PubSubClient.h>
 #include <Servo.h>
 
-// --- Configuration ---
-const char* ssid = "Main Hall";
-const char* password = "Meeting@2024";
+// MUST be before PubSubClient.h — fixes "MQTT msgs: 0" receive bug
+#define MQTT_MAX_PACKET_SIZE 1024
+#include <PubSubClient.h>
 
-const char* mqtt_server = "157.173.101.159"; 
-const int mqtt_port = 1883;
-const char* client_id = "esp8266_team213";
-const char* topic_movement = "vision/team213/movement";
-const char* topic_heartbeat = "vision/team213/heartbeat";
+// -------- WiFi (edit for your network) --------
+const char* WIFI_SSID = "EdNet";
+const char* WIFI_PASS = "Huawei@123";
 
-// Servo Configuration
+// -------- MQTT (match config/mqtt.json) --------
+const char* MQTT_HOST = "157.173.101.159";
+const uint16_t MQTT_PORT = 1883;
+const char* TOPIC_MOVE = "vision/team213/movement";
+const char* TOPIC_HB = "vision/team213/heartbeat";
+
+// -------- Servo D5 / GPIO14 --------
 Servo myServo;
-const int servoPin = D5; 
-int currentAngle = 90;   
+const int SERVO_PIN = 14;
+const int SERVO_STEP = 2;
+int currentAngle = 90;
+int sweepStep = SERVO_STEP;
 
-// --- Search Mode Variables ---
-bool isSearching = true;         // Start in search mode by default
-unsigned long lastSweepTime = 0;
-int sweepStep = 2;       
+bool isSearching = false;
+unsigned long mqttMsgCount = 0;
+unsigned long lastMoveMs = 0;
+unsigned long lastPcMs = 0;
+unsigned long lastMqttTryMs = 0;
+unsigned long mqttConnectMs = 0;
+unsigned long lastStatusMs = 0;
+unsigned long lastResubMs = 0;
+unsigned long lastHbMs = 0;
 
-// --- Watchdog Timer Variables ---
-unsigned long lastFaceDetectTime = 0;
-const unsigned long FACE_TIMEOUT = 2000; // 2 seconds without a face triggers a search
+char mqttClientId[32];
 
-WiFiClient espClient;
-PubSubClient client(espClient);
+WiFiClient wifiClient;
+PubSubClient mqtt(wifiClient);
 
-void setup_wifi() {
-  delay(10);
-  Serial.println("\nConnecting to WiFi...");
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\nWiFi connected");
+// -------- Servo --------
+void writeServo(int angle) {
+  if (angle < 0) angle = 0;
+  if (angle > 180) angle = 180;
+  currentAngle = angle;
+  myServo.write(currentAngle);
+  Serial.print("Servo -> ");
+  Serial.println(currentAngle);
 }
 
 void moveServo(int delta) {
-  currentAngle += delta;
-  if (currentAngle < 0) currentAngle = 0;
-  if (currentAngle > 180) currentAngle = 180;
+  writeServo(currentAngle + delta);
+}
+
+void servoSelfTest() {
+  Serial.println("=== SERVO SELF TEST ===");
+  writeServo(45);
+  delay(800);
+  writeServo(135);
+  delay(800);
+  writeServo(90);
+  Serial.println("=== SELF TEST DONE ===");
+}
+
+void fallbackSweep() {
+  static unsigned long lastSweepMs = 0;
+  unsigned long now = millis();
+  if (now - lastSweepMs < 350) return;
+  lastSweepMs = now;
+
+  currentAngle += sweepStep;
+  if (currentAngle >= 175) {
+    currentAngle = 175;
+    sweepStep = -SERVO_STEP;
+  } else if (currentAngle <= 5) {
+    currentAngle = 5;
+    sweepStep = SERVO_STEP;
+  }
   myServo.write(currentAngle);
+  Serial.print("Fallback sweep -> ");
+  Serial.println(currentAngle);
 }
 
-void callback(char* topic, byte* payload, unsigned int length) {
-  String message = "";
-  for (int i = 0; i < length; i++) {
-    message += (char)payload[i];
-  }
-  
-  // Parse the commands and update the Watchdog Timer
-  if (message.indexOf("MOVE_LEFT") >= 0) {
-    isSearching = false; 
-    lastFaceDetectTime = millis(); // Reset the timer!
-    moveServo(-3);       
-  } 
-  else if (message.indexOf("MOVE_RIGHT") >= 0) {
-    isSearching = false; 
-    lastFaceDetectTime = millis(); // Reset the timer!
-    moveServo(3);        
-  } 
-  else if (message.indexOf("CENTERED") >= 0) {
-    isSearching = false; 
-    lastFaceDetectTime = millis(); // Reset the timer!
-  } 
-  else if (message.indexOf("NO_FACE") >= 0) {
-    isSearching = true;  // Explicit command to start searching
-  }
+// -------- JSON parse (no String heap in callback) --------
+bool jsonLockedFalse(const char* msg) {
+  const char* p = strstr(msg, "\"locked\"");
+  if (!p) return false;
+  p = strchr(p, ':');
+  if (!p) return false;
+  while (*p && (*p == ':' || *p == ' ')) p++;
+  return strncmp(p, "false", 5) == 0;
 }
 
-void reconnect() {
-  while (!client.connected()) {
-    Serial.print("Attempting MQTT connection...");
-    if (client.connect(client_id)) {
-      Serial.println("Connected!");
-      client.subscribe(topic_movement); 
-    } else {
-      Serial.print("failed, rc=");
-      Serial.print(client.state());
-      Serial.println(" trying again in 5s");
-      delay(5000);
+void extractStatus(const char* msg, char* out, size_t outLen) {
+  out[0] = '\0';
+  const char* key = strstr(msg, "\"status\"");
+  if (!key) return;
+  const char* colon = strchr(key, ':');
+  if (!colon) return;
+  const char* q1 = strchr(colon, '"');
+  if (!q1) return;
+  const char* q2 = strchr(q1 + 1, '"');
+  if (!q2) return;
+  size_t n = (size_t)(q2 - (q1 + 1));
+  if (n >= outLen) n = outLen - 1;
+  memcpy(out, q1 + 1, n);
+  out[n] = '\0';
+}
+
+void handleCommand(const char* status, bool locked) {
+  lastPcMs = millis();
+
+  Serial.print("CMD: ");
+  Serial.print(status);
+  Serial.print(" locked=");
+  Serial.println(locked ? "true" : "false");
+
+  if (strstr(status, "MOVED_LEFT")) {
+    isSearching = !locked;
+    lastMoveMs = millis();
+    moveServo(-SERVO_STEP);
+  } else if (strstr(status, "MOVED_RIGHT")) {
+    isSearching = !locked;
+    lastMoveMs = millis();
+    moveServo(SERVO_STEP);
+  } else if (strstr(status, "STOPPED") || strstr(status, "CENTERED")) {
+    isSearching = false;
+  } else if (strstr(status, "SCAN") || strstr(status, "OUT_OF_FRAME")) {
+    isSearching = true;
+    if (!locked) {
+      lastMoveMs = millis();
+      moveServo(sweepStep > 0 ? SERVO_STEP : -SERVO_STEP);
     }
   }
+}
+
+void onMqttMessage(char* topic, byte* payload, unsigned int length) {
+  if (length > 240) length = 240;
+
+  char buf[241];
+  memcpy(buf, payload, length);
+  buf[length] = '\0';
+
+  mqttMsgCount++;
+  Serial.print("MQTT #");
+  Serial.print(mqttMsgCount);
+  Serial.print(" [");
+  Serial.print(topic);
+  Serial.print("] ");
+  Serial.println(buf);
+
+  char status[32];
+  extractStatus(buf, status, sizeof(status));
+  if (status[0] == '\0') {
+    strncpy(status, buf, sizeof(status) - 1);
+  }
+
+  bool locked = !jsonLockedFalse(buf);
+  handleCommand(status, locked);
+}
+
+// -------- WiFi / MQTT --------
+void connectWiFi() {
+  Serial.println("Connecting WiFi...");
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+
+  for (int i = 0; i < 40 && WiFi.status() != WL_CONNECTED; i++) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\nWiFi OK");
+    Serial.println(WiFi.localIP());
+    WiFi.setSleepMode(WIFI_NONE_SLEEP);
+  } else {
+    Serial.println("\nWiFi FAILED");
+  }
+}
+
+bool subscribeTopics() {
+  bool okMove = mqtt.subscribe(TOPIC_MOVE);
+  Serial.print("Subscribe ");
+  Serial.print(TOPIC_MOVE);
+  Serial.println(okMove ? " OK" : " FAILED");
+
+  for (int i = 0; i < 20; i++) {
+    mqtt.loop();
+    yield();
+  }
+  return okMove;
+}
+
+bool connectMqtt() {
+  if (WiFi.status() != WL_CONNECTED) return false;
+
+  Serial.print("MQTT connect ");
+  Serial.print(MQTT_HOST);
+  Serial.print(":");
+  Serial.print(MQTT_PORT);
+  Serial.print(" as ");
+  Serial.println(mqttClientId);
+
+  if (!mqtt.connect(mqttClientId)) {
+    Serial.print("MQTT FAIL rc=");
+    Serial.println(mqtt.state());
+    return false;
+  }
+
+  Serial.println("MQTT OK");
+  delay(100);
+  subscribeTopics();
+
+  mqttConnectMs = millis();
+  lastResubMs = mqttConnectMs;
+  isSearching = true;
+  lastMoveMs = millis();
+  writeServo(90);
+  return true;
+}
+
+void ensureMqtt() {
+  if (mqtt.connected()) return;
+
+  unsigned long now = millis();
+  if (now - lastMqttTryMs < 3000) return;
+  lastMqttTryMs = now;
+
+  connectMqtt();
+}
+
+void printStatus() {
+  Serial.println("--- STATUS ---");
+  Serial.print("WiFi: ");
+  Serial.println(WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString() : "OFF");
+  Serial.print("MQTT: ");
+  Serial.println(mqtt.connected() ? "connected" : "disconnected");
+  Serial.print("Broker: ");
+  Serial.println(MQTT_HOST);
+  Serial.print("Searching: ");
+  Serial.println(isSearching ? "yes" : "no");
+  Serial.print("Angle: ");
+  Serial.println(currentAngle);
+  Serial.print("MQTT msgs: ");
+  Serial.println(mqttMsgCount);
+  Serial.print("Last PC cmd: ");
+  Serial.print((millis() - lastPcMs) / 1000);
+  Serial.println(" s ago");
+  Serial.println("--------------");
 }
 
 void setup() {
   Serial.begin(115200);
-  myServo.attach(servoPin);
-  myServo.write(currentAngle); 
+  delay(300);
+  Serial.println("\nFaceLockingServo ESP8266");
 
-  setup_wifi();
-  client.setServer(mqtt_server, mqtt_port);
-  client.setCallback(callback);
+  snprintf(mqttClientId, sizeof(mqttClientId), "esp8266_%08X", ESP.getChipId());
+
+  myServo.attach(SERVO_PIN, 600, 2400);
+  servoSelfTest();
+
+  connectWiFi();
+
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setCallback(onMqttMessage);
+  mqtt.setBufferSize(1024);
+  mqtt.setKeepAlive(15);
+
+  lastPcMs = millis();
+  lastMoveMs = millis();
+  ensureMqtt();
 }
 
 void loop() {
-  if (!client.connected()) {
-    reconnect();
-  }
-  client.loop();
-
-  unsigned long now = millis();
-
-  // --- WATCHDOG TIMER ---
-  // If we aren't currently searching, but it's been more than 2 seconds 
-  // since we last saw a face, force the system back into search mode.
-  if (!isSearching && (now - lastFaceDetectTime > FACE_TIMEOUT)) {
-    Serial.println("Face lost! Watchdog triggered. Starting search...");
-    isSearching = true;
+  if (WiFi.status() != WL_CONNECTED) {
+    connectWiFi();
   }
 
-  // --- NON-BLOCKING SEARCH SWEEP ---
-  if (isSearching) {
-    if (now - lastSweepTime > 30) { 
-      lastSweepTime = now;
-      currentAngle += sweepStep;
+  ensureMqtt();
 
-      if (currentAngle >= 180) {
-        currentAngle = 180;
-        sweepStep = -2; 
-      } else if (currentAngle <= 0) {
-        currentAngle = 0;
-        sweepStep = 2;  
-      }
-      myServo.write(currentAngle);
+  if (mqtt.connected()) {
+    for (int i = 0; i < 10; i++) {
+      mqtt.loop();
+      yield();
     }
   }
 
-  // --- SYSTEM HEARTBEAT ---
-  static unsigned long lastHeartbeat = 0;
-  if (now - lastHeartbeat > 5000) {
-    lastHeartbeat = now;
-    String heartbeat = "{\"node\": \"esp8266\", \"status\": \"ONLINE\"}";
-    client.publish(topic_heartbeat, heartbeat.c_str());
+  unsigned long now = millis();
+
+  if (mqtt.connected() && mqttMsgCount == 0 && mqttConnectMs > 0 &&
+      now - mqttConnectMs > 20000) {
+    Serial.println("No PC messages — reconnect MQTT...");
+    mqtt.disconnect();
+    delay(50);
+    mqttConnectMs = 0;
+    lastMqttTryMs = 0;
+  }
+
+  if (mqtt.connected() && mqttMsgCount == 0 && now - lastResubMs > 5000) {
+    lastResubMs = now;
+    Serial.println("Re-subscribe...");
+    subscribeTopics();
+  }
+
+  if (isSearching && now - lastMoveMs > 700) {
+    fallbackSweep();
+  }
+
+  if (now - lastStatusMs > 5000) {
+    lastStatusMs = now;
+    printStatus();
+    if (mqttMsgCount == 0 && mqtt.connected()) {
+      Serial.println("Run on PC: python -m src.mqtt_esp_check");
+      Serial.println("Then: python -m src.vision_node --name Sabo");
+    }
+  }
+
+  if (mqtt.connected() && now - lastHbMs > 5000) {
+    lastHbMs = now;
+    mqtt.publish(TOPIC_HB, "{\"node\":\"esp8266\",\"status\":\"ONLINE\"}");
   }
 }

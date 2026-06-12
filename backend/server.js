@@ -4,12 +4,11 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-// Configuration
-// On VPS, we connect to local mosquitto. On PC, we might want to connect to VPS IP?
-// For Backend (running on VPS), it should connect to localhost (its own mosquitto).
-const MQTT_BROKER = 'mqtt://157.173.101.159';
-const TEAM_ID = 'team213';
-const MQTT_TOPIC_VS = `vision/${TEAM_ID}/movement`;
+// Configuration — keep in sync with config/mqtt.json
+const mqttConfig = require('../config/mqtt.json');
+const MQTT_BROKER = `mqtt://${mqttConfig.host}:${mqttConfig.port || 1883}`;
+const TEAM_ID = mqttConfig.team_id || 'team213';
+const MQTT_TOPIC_VS = mqttConfig.topic_movement || `vision/${TEAM_ID}/movement`;
 const WS_PORT = 9002;
 const HTTP_PORT = 8080; // Port for Dashboard HTML
 
@@ -36,11 +35,24 @@ mqttClient.on('offline', () => {
     console.warn('MQTT Client is offline');
 });
 
+const LOG_DIR = path.join(__dirname, '../data/logs');
+const MQTT_LOG = path.join(LOG_DIR, 'mqtt_relay.jsonl');
+
+if (!fs.existsSync(LOG_DIR)) {
+    fs.mkdirSync(LOG_DIR, { recursive: true });
+}
+
 mqttClient.on('message', (topic, message) => {
     const msgString = message.toString();
     console.log(`MQTT IN [${topic}]: ${msgString}`);
 
-    // Broadcast to all WS clients
+    const logEntry = JSON.stringify({
+        ts: new Date().toISOString(),
+        topic,
+        payload: msgString,
+    });
+    fs.appendFile(MQTT_LOG, logEntry + '\n', () => {});
+
     broadcast(msgString);
 });
 

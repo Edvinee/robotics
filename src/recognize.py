@@ -28,15 +28,8 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
-try:
-    import mediapipe as mp
-    from mediapipe import solutions as mp_solutions
-    if not hasattr(mp, "solutions"):
-        mp.solutions = mp_solutions
-except Exception as e:
-    mp = None
-    _MP_IMPORT_ERROR = e
-
+from ._mediapipe_compat import FaceMeshCompat
+from .camera import open_camera
 from .haar_5pt import align_face_5pt
 
 
@@ -220,12 +213,7 @@ class HaarFaceMesh5pt:
         self.face_cascade = cv2.CascadeClassifier(haar_xml)
         if self.face_cascade.empty():
             raise RuntimeError(f"Failed to load Haar cascade: {haar_xml}")
-        if mp is None:
-            raise RuntimeError(
-                f"mediapipe import failed: {_MP_IMPORT_ERROR}\n"
-                f"Install: pip install mediapipe==0.10.21"
-            )
-        self.mesh = mp.solutions.face_mesh.FaceMesh(
+        self.mesh = FaceMeshCompat(
             static_image_mode=False,
             max_num_faces=1,
             refine_landmarks=True,
@@ -377,9 +365,7 @@ def main():
     )
     db = load_db_npz(db_path)
     matcher = FaceDBMatcher(db=db, dist_thresh=0.62)
-    cap = cv2.VideoCapture(2)
-    if not cap.isOpened():
-        raise RuntimeError("Camera not available")
+    cap = open_camera()
     print("Recognize (multi-face). q=quit, r=reload DB, +/- threshold, d=debug overlay")
     t0 = time.time()
     frames = 0

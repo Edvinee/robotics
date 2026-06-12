@@ -1,0 +1,57 @@
+{"ts": "2026-06-12T16:26:11", "unix_ts": 1781274371.7660093, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:11", "unix_ts": 1781274371.9305139, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.070025, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.2008705, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.3298953, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.4658184, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.5836484, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.7266042, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.8618882, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:12", "unix_ts": 1781274372.9852145, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.1119626, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.266684, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.3858716, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.5135074, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.6406207, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.7893755, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:13", "unix_ts": 1781274373.913568, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:14", "unix_ts": 1781274374.0405695, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:14", "unix_ts": 1781274374.1820195, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:14", "unix_ts": 1781274374.3192563, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:14", "unix_ts": 1781274374.4393036, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:14", "unix_ts": 1781274374.573466, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:14", "unix_ts": 1781274374.8741465, "speaker": "Sabo", "confidence": 0.7835, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5391}
+{"ts": "2026-06-12T16:26:15", "unix_ts": 1781274375.0232377, "speaker": "Sabo", "confidence": 0.789, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5383}
+{"ts": "2026-06-12T16:26:15", "unix_ts": 1781274375.1840239, "speaker": "Sabo", "confidence": 0.7877, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5375}
+{"ts": "2026-06-12T16:26:15", "unix_ts": 1781274375.4470842, "speaker": "Sabo", "confidence": 0.7924, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5359}
+{"ts": "2026-06-12T16:26:15", "unix_ts": 1781274375.6389434, "speaker": "Sabo", "confidence": 0.7947, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5355}
+{"ts": "2026-06-12T16:26:15", "unix_ts": 1781274375.791808, "speaker": "Sabo", "confidence": 0.7818, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5344}
+{"ts": "2026-06-12T16:26:15", "unix_ts": 1781274375.9454908, "speaker": "Sabo", "confidence": 0.7711, "motor_status": "CENTERED", "lock_state": "LOCKED", "cx_norm": 0.5348}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.0599043, "speaker": "Sabo", "confidence": 0.0, "motor_status": "STOPPED", "lock_state": "LOCKED"}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.1905968, "speaker": "Sabo", "confidence": 0.0, "motor_status": "STOPPED", "lock_state": "LOCKED"}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.3165834, "speaker": "Sabo", "confidence": 0.0, "motor_status": "STOPPED", "lock_state": "LOCKED"}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.4421868, "speaker": "Sabo", "confidence": 0.0, "motor_status": "STOPPED", "lock_state": "LOCKED"}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.6219168, "speaker": "Sabo", "confidence": 0.0, "motor_status": "STOPPED", "lock_state": "LOCKED"}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.7486527, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:16", "unix_ts": 1781274376.8924885, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.0206015, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.14561, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.276642, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.4181347, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.5436668, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.6780462, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:17", "unix_ts": 1781274377.8454895, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.0111098, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.138136, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.270041, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.3993464, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.5401855, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.6681495, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.8060987, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:18", "unix_ts": 1781274378.9278965, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:19", "unix_ts": 1781274379.0712433, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:19", "unix_ts": 1781274379.2007213, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:19", "unix_ts": 1781274379.3321948, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:19", "unix_ts": 1781274379.4531143, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:19", "unix_ts": 1781274379.5942504, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}
+{"ts": "2026-06-12T16:26:19", "unix_ts": 1781274379.7261057, "speaker": "Sabo", "confidence": 0.0, "motor_status": "SCAN", "lock_state": "SEARCHING"}

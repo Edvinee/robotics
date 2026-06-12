@@ -1,0 +1,70 @@
+18:26:07 | LOCK_ACQUIRED | sim=0.67
+18:26:07 | MOVE_RIGHT | nose_x=0.91
+18:26:09 | LOCK_LOST | Target disappeared
+18:26:26 | LOCK_ACQUIRED | sim=0.51
+18:26:26 | MOVE_LEFT | nose_x=0.44
+18:26:27 | MOVE_LEFT | nose_x=0.47
+18:26:28 | MOVE_LEFT | nose_x=0.44
+18:26:30 | MOVE_LEFT | nose_x=0.48
+18:26:31 | MOVE_LEFT | nose_x=0.42
+18:26:32 | MOVE_LEFT | nose_x=0.39
+18:26:34 | LOCK_LOST | Target disappeared
+18:29:20 | LOCK_ACQUIRED | sim=0.67
+18:29:21 | MOVE_RIGHT | nose_x=0.60
+18:29:22 | MOVE_RIGHT | nose_x=0.68
+18:29:24 | LOCK_LOST | Target disappeared
+18:29:29 | LOCK_ACQUIRED | sim=0.55
+18:29:29 | MOVE_RIGHT | nose_x=0.60
+18:29:30 | MOVE_RIGHT | nose_x=0.63
+18:29:31 | MOVE_RIGHT | nose_x=0.65
+18:29:33 | MOVE_RIGHT | nose_x=0.67
+18:29:34 | BLINK | EAR=0.20
+18:29:34 | MOVE_RIGHT | nose_x=0.63
+18:29:35 | MOVE_RIGHT | nose_x=0.63
+18:29:36 | BLINK | EAR=0.20
+18:29:36 | MOVE_RIGHT | nose_x=0.63
+18:29:37 | BLINK | EAR=0.14
+18:29:37 | MOVE_RIGHT | nose_x=0.63
+18:29:38 | MOVE_RIGHT | nose_x=0.73
+18:29:39 | BLINK | EAR=0.15
+18:29:39 | MOVE_RIGHT | nose_x=0.64
+18:29:40 | BLINK | EAR=0.07
+18:29:40 | MOVE_RIGHT | nose_x=0.64
+18:29:41 | LOCK_LOST | Target disappeared
+18:29:42 | LOCK_ACQUIRED | sim=0.60
+18:29:43 | BLINK | EAR=0.12
+18:29:43 | MOVE_RIGHT | nose_x=0.60
+18:29:44 | MOVE_RIGHT | nose_x=0.60
+18:29:45 | LOCK_LOST | Target disappeared
+18:29:46 | LOCK_ACQUIRED | sim=0.64
+18:29:47 | BLINK | EAR=0.19
+18:29:48 | MOVE_RIGHT | nose_x=0.63
+18:29:49 | MOVE_RIGHT | nose_x=0.64
+18:29:50 | MOVE_RIGHT | nose_x=0.71
+18:29:52 | LOCK_LOST | Target disappeared
+18:29:57 | LOCK_ACQUIRED | sim=0.44
+18:29:57 | MOVE_RIGHT | nose_x=0.61
+18:29:59 | LOCK_LOST | Target disappeared
+18:30:06 | LOCK_ACQUIRED | sim=0.67
+18:30:06 | MOVE_RIGHT | nose_x=0.76
+18:30:08 | MOVE_RIGHT | nose_x=0.69
+18:30:09 | MOVE_RIGHT | nose_x=0.68
+18:30:10 | BLINK | EAR=0.17
+18:30:10 | MOVE_RIGHT | nose_x=0.63
+18:30:12 | LOCK_LOST | Target disappeared
+18:30:23 | LOCK_ACQUIRED | sim=0.53
+18:30:24 | LOCK_LOST | Target disappeared
+18:30:30 | LOCK_ACQUIRED | sim=0.45
+18:30:32 | LOCK_LOST | Target disappeared
+18:30:42 | LOCK_ACQUIRED | sim=0.44
+18:30:45 | LOCK_LOST | Target disappeared
+18:30:47 | LOCK_ACQUIRED | sim=0.61
+18:30:47 | MOVE_RIGHT | nose_x=0.63
+18:30:49 | LOCK_LOST | Target disappeared
+18:32:22 | LOCK_ACQUIRED | sim=0.61
+18:32:22 | MOVE_RIGHT | nose_x=0.83
+18:32:23 | MOVE_RIGHT | nose_x=0.70
+18:32:24 | BLINK | EAR=0.14
+18:32:24 | MOVE_RIGHT | nose_x=0.69
+18:32:25 | MOVE_RIGHT | nose_x=0.71
+18:32:27 | LOCK_LOST | Target disappeared

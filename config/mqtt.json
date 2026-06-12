@@ -1,0 +1,8 @@
+{
+  "host": "157.173.101.159",
+  "port": 1883,
+  "team_id": "team213",
+  "topic_movement": "vision/team213/movement",
+  "topic_heartbeat": "vision/team213/heartbeat",
+  "comment": "Class VPS broker. Fallback: test.mosquitto.org"
+}

@@ -1,0 +1,4 @@
+{
+  "auto": true,
+  "comment": "auto=true picks highest resolution camera (external HD). Or set index: 0"
+}

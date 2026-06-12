@@ -5,7 +5,7 @@ import ujson
 
 # Configuration
 # VPS IP for MQTT Broker
-MQTT_BROKER = "10.12.75.223"  # Local PC IP for testing 10.12.73.80
+MQTT_BROKER = "test.mosquitto.org"  # match config/mqtt.json
 # switch to team213 to match the Arduino firmware below
 CLIENT_ID = "esp8266_team213"
 TOPIC_SUB = b"vision/team213/movement"

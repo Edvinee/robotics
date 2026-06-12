@@ -1,0 +1,205 @@
+16:16:10 | LOCK_ACQUIRED | sim=0.54
+16:16:10 | MOVE_LEFT | nose_x=0.44
+16:16:11 | SMILE | ratio=0.46
+16:16:11 | MOVE_LEFT | nose_x=0.39
+16:16:12 | MOVE_LEFT | nose_x=0.36
+16:16:13 | MOVE_LEFT | nose_x=0.45
+16:16:14 | MOVE_LEFT | nose_x=0.44
+16:16:15 | SMILE | ratio=0.45
+16:16:20 | MOVE_LEFT | nose_x=0.38
+16:16:21 | MOVE_LEFT | nose_x=0.34
+16:16:22 | MOVE_LEFT | nose_x=0.39
+16:16:24 | LOCK_LOST | Target disappeared
+16:16:24 | LOCK_ACQUIRED | sim=0.46
+16:16:24 | MOVE_LEFT | nose_x=0.40
+16:16:26 | LOCK_LOST | Target disappeared
+16:16:27 | LOCK_ACQUIRED | sim=0.49
+16:16:27 | MOVE_LEFT | nose_x=0.43
+16:16:28 | MOVE_LEFT | nose_x=0.49
+16:16:30 | SMILE | ratio=0.46
+16:16:32 | LOCK_LOST | Target disappeared
+16:16:34 | LOCK_ACQUIRED | sim=0.47
+16:16:34 | MOVE_RIGHT | nose_x=0.71
+16:16:34 | SMILE | ratio=0.46
+16:16:34 | MOVE_RIGHT | nose_x=0.74
+16:16:35 | SMILE | ratio=0.45
+16:16:35 | MOVE_RIGHT | nose_x=0.76
+16:16:35 | SMILE | ratio=0.49
+16:16:35 | MOVE_RIGHT | nose_x=0.80
+16:16:36 | SMILE | ratio=0.45
+16:16:36 | MOVE_RIGHT | nose_x=0.90
+16:16:37 | MOVE_RIGHT | nose_x=1.01
+16:16:38 | SMILE | ratio=0.46
+16:16:38 | MOVE_RIGHT | nose_x=0.90
+16:16:38 | SMILE | ratio=0.49
+16:16:38 | MOVE_RIGHT | nose_x=0.87
+16:16:38 | SMILE | ratio=0.49
+16:16:38 | MOVE_RIGHT | nose_x=0.87
+16:16:38 | SMILE | ratio=0.46
+16:16:38 | MOVE_RIGHT | nose_x=0.86
+16:16:39 | SMILE | ratio=0.46
+16:16:39 | MOVE_RIGHT | nose_x=0.86
+16:16:39 | SMILE | ratio=0.45
+16:16:39 | MOVE_RIGHT | nose_x=0.85
+16:16:40 | SMILE | ratio=0.45
+16:16:40 | MOVE_RIGHT | nose_x=0.84
+16:16:40 | SMILE | ratio=0.45
+16:16:40 | MOVE_RIGHT | nose_x=0.83
+16:16:41 | SMILE | ratio=0.46
+16:16:41 | MOVE_RIGHT | nose_x=0.83
+16:16:42 | MOVE_RIGHT | nose_x=0.84
+16:16:42 | SMILE | ratio=0.47
+16:16:42 | MOVE_RIGHT | nose_x=0.82
+16:16:43 | SMILE | ratio=0.45
+16:16:43 | MOVE_RIGHT | nose_x=0.80
+16:16:44 | SMILE | ratio=0.45
+16:16:44 | MOVE_RIGHT | nose_x=0.78
+16:16:44 | SMILE | ratio=0.45
+16:16:44 | MOVE_RIGHT | nose_x=0.78
+16:16:45 | MOVE_RIGHT | nose_x=0.78
+16:16:46 | MOVE_RIGHT | nose_x=0.78
+16:16:47 | MOVE_RIGHT | nose_x=0.77
+16:16:48 | MOVE_RIGHT | nose_x=0.77
+16:16:49 | MOVE_RIGHT | nose_x=0.77
+16:16:51 | MOVE_RIGHT | nose_x=0.77
+16:16:51 | SMILE | ratio=0.45
+16:16:51 | MOVE_RIGHT | nose_x=0.78
+16:16:51 | SMILE | ratio=0.47
+16:16:51 | MOVE_RIGHT | nose_x=0.69
+16:16:53 | SMILE | ratio=0.47
+16:16:53 | MOVE_RIGHT | nose_x=0.70
+16:16:54 | LOCK_LOST | Target disappeared
+16:16:58 | LOCK_ACQUIRED | sim=0.48
+16:16:58 | MOVE_LEFT | nose_x=0.39
+16:16:59 | BLINK | EAR=0.22
+16:16:59 | MOVE_LEFT | nose_x=0.45
+16:16:59 | BLINK | EAR=0.19
+16:16:59 | MOVE_LEFT | nose_x=0.40
+16:17:00 | LOCK_LOST | Target disappeared
+16:17:18 | LOCK_ACQUIRED | sim=0.44
+16:17:18 | BLINK | EAR=0.11
+16:17:18 | MOVE_LEFT | nose_x=0.32
+16:17:19 | LOCK_LOST | Target disappeared
+16:19:28 | LOCK_ACQUIRED | sim=0.61
+16:19:28 | MOVE_RIGHT | nose_x=0.90
+16:19:29 | MOVE_RIGHT | nose_x=0.86
+16:19:31 | LOCK_LOST | Target disappeared
+16:22:44 | LOCK_ACQUIRED | sim=0.50
+16:22:44 | MOVE_LEFT | nose_x=0.27
+16:22:46 | MOVE_LEFT | nose_x=0.32
+16:22:47 | MOVE_LEFT | nose_x=0.24
+16:22:49 | MOVE_LEFT | nose_x=0.21
+16:22:50 | LOCK_LOST | Target disappeared
+16:23:04 | LOCK_ACQUIRED | sim=0.40
+16:23:04 | MOVE_LEFT | nose_x=0.13
+16:23:05 | MOVE_LEFT | nose_x=0.12
+16:23:07 | MOVE_LEFT | nose_x=0.11
+16:23:08 | LOCK_LOST | Target disappeared
+16:24:02 | LOCK_ACQUIRED | sim=0.63
+16:24:02 | MOVE_LEFT | nose_x=0.13
+16:24:03 | LOCK_LOST | Target disappeared
+16:25:39 | LOCK_ACQUIRED | sim=0.62
+16:25:39 | MOVE_LEFT | nose_x=0.23
+16:25:39 | SMILE | ratio=0.46
+16:25:39 | MOVE_LEFT | nose_x=0.20
+16:25:40 | LOCK_LOST | Target disappeared
+16:27:28 | LOCK_ACQUIRED | sim=0.50
+16:27:28 | MOVE_LEFT | nose_x=0.26
+16:27:29 | MOVE_LEFT | nose_x=0.25
+16:27:30 | LOCK_LOST | Target disappeared
+16:27:39 | LOCK_ACQUIRED | sim=0.57
+16:27:39 | MOVE_LEFT | nose_x=0.32
+16:27:40 | MOVE_LEFT | nose_x=0.20
+16:27:42 | MOVE_LEFT | nose_x=0.19
+16:27:43 | LOCK_LOST | Target disappeared
+16:27:44 | LOCK_ACQUIRED | sim=0.48
+16:27:44 | MOVE_LEFT | nose_x=0.20
+16:27:45 | LOCK_LOST | Target disappeared
+16:27:47 | LOCK_ACQUIRED | sim=0.54
+16:27:47 | MOVE_LEFT | nose_x=0.20
+16:27:47 | LOCK_LOST | Target disappeared
+16:27:55 | LOCK_ACQUIRED | sim=0.48
+16:27:55 | MOVE_LEFT | nose_x=0.13
+16:27:56 | LOCK_LOST | Target disappeared
+16:32:26 | LOCK_ACQUIRED | sim=0.50
+16:32:26 | SMILE | ratio=0.47
+16:32:26 | MOVE_LEFT | nose_x=0.15
+16:32:28 | MOVE_LEFT | nose_x=0.21
+16:32:29 | SMILE | ratio=0.45
+16:32:29 | MOVE_RIGHT | nose_x=0.75
+16:32:31 | LOCK_LOST | Target disappeared
+16:32:31 | LOCK_ACQUIRED | sim=0.44
+16:32:31 | MOVE_LEFT | nose_x=0.44
+16:32:38 | MOVE_LEFT | nose_x=0.48
+16:32:39 | SMILE | ratio=0.48
+16:32:39 | MOVE_LEFT | nose_x=0.49
+16:32:40 | SMILE | ratio=0.49
+16:32:40 | MOVE_LEFT | nose_x=0.48
+16:32:40 | SMILE | ratio=0.51
+16:32:40 | MOVE_LEFT | nose_x=0.28
+16:32:41 | SMILE | ratio=0.48
+16:32:42 | MOVE_LEFT | nose_x=0.49
+16:32:44 | MOVE_LEFT | nose_x=0.42
+16:32:45 | MOVE_LEFT | nose_x=0.41
+16:32:46 | MOVE_LEFT | nose_x=0.38
+16:32:48 | MOVE_LEFT | nose_x=0.39
+16:32:49 | MOVE_LEFT | nose_x=0.39
+16:32:51 | MOVE_LEFT | nose_x=0.37
+16:32:52 | MOVE_LEFT | nose_x=0.34
+16:32:53 | MOVE_LEFT | nose_x=0.35
+16:32:53 | SMILE | ratio=0.47
+16:32:53 | MOVE_LEFT | nose_x=0.35
+16:32:56 | SMILE | ratio=0.46
+16:32:57 | MOVE_LEFT | nose_x=0.50
+16:32:58 | MOVE_LEFT | nose_x=0.47
+16:32:59 | MOVE_LEFT | nose_x=0.48
+16:33:00 | SMILE | ratio=0.45
+16:33:01 | MOVE_LEFT | nose_x=0.34
+16:33:02 | LOCK_LOST | Target disappeared
+16:52:53 | LOCK_ACQUIRED | sim=0.46
+16:52:53 | MOVE_LEFT | nose_x=0.21
+16:52:55 | MOVE_LEFT | nose_x=0.22
+16:52:56 | MOVE_LEFT | nose_x=0.17
+16:52:58 | SMILE | ratio=0.49
+16:52:58 | MOVE_LEFT | nose_x=0.18
+16:52:59 | LOCK_LOST | Target disappeared
+16:53:00 | LOCK_ACQUIRED | sim=0.65
+16:53:00 | SMILE | ratio=0.46
+16:53:00 | MOVE_LEFT | nose_x=0.14
+16:53:01 | MOVE_LEFT | nose_x=0.12
+16:53:02 | SMILE | ratio=0.49
+16:53:02 | MOVE_LEFT | nose_x=0.09
+16:53:03 | SMILE | ratio=0.46
+16:53:03 | MOVE_LEFT | nose_x=0.05
+16:53:03 | SMILE | ratio=0.45
+16:53:03 | MOVE_LEFT | nose_x=0.06
+16:53:04 | SMILE | ratio=0.48
+16:53:04 | MOVE_LEFT | nose_x=0.07
+16:53:05 | SMILE | ratio=0.45
+16:53:05 | MOVE_LEFT | nose_x=0.12
+16:53:06 | MOVE_LEFT | nose_x=0.13
+16:53:06 | SMILE | ratio=0.47
+16:53:06 | MOVE_LEFT | nose_x=0.16
+16:53:09 | LOCK_LOST | Target disappeared
+16:53:16 | LOCK_ACQUIRED | sim=0.58
+16:53:16 | MOVE_LEFT | nose_x=0.09
+16:53:17 | LOCK_LOST | Target disappeared
+16:53:24 | LOCK_ACQUIRED | sim=0.59
+16:53:24 | MOVE_LEFT | nose_x=0.11
+16:53:25 | LOCK_LOST | Target disappeared
+16:53:45 | LOCK_ACQUIRED | sim=0.59
+16:53:45 | MOVE_LEFT | nose_x=0.12
+16:53:45 | SMILE | ratio=0.49
+16:53:45 | MOVE_LEFT | nose_x=0.12
+16:53:47 | SMILE | ratio=0.49
+16:53:47 | MOVE_LEFT | nose_x=0.09
+16:53:48 | LOCK_LOST | Target disappeared
+16:54:04 | LOCK_ACQUIRED | sim=0.52
+16:54:04 | MOVE_LEFT | nose_x=0.09
+16:54:06 | LOCK_LOST | Target disappeared
+16:54:20 | LOCK_ACQUIRED | sim=0.55
+16:54:20 | MOVE_LEFT | nose_x=0.09
+16:54:21 | LOCK_LOST | Target disappeared
+16:56:11 | LOCK_ACQUIRED | sim=0.58
+16:56:11 | MOVE_LEFT | nose_x=0.14
+16:56:13 | LOCK_LOST | Target disappeared

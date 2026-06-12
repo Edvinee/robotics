@@ -224,8 +224,10 @@
     </div>
 
     <script>
-        // Connect to Backend running on PC (Wi-Fi: 192.168.0.28)
-        const wsUrl = `ws://192.168.0.28:9002`;
+        const params = new URLSearchParams(window.location.search);
+        const wsHost = params.get('ws') || window.location.hostname || 'localhost';
+        const wsPort = params.get('port') || '9002';
+        const wsUrl = `ws://${wsHost}:${wsPort}`;
         let ws;
 
         const statusEl = document.getElementById('movement-status');
@@ -263,7 +265,7 @@
                     }
 
                     // Handle MQTT Movement messages
-                    // Expected: { "status": "MOVE_LEFT", "confidence": 0.9, "timestamp": ... }
+                    // Expected: { "status": "MOVED_LEFT", "confidence": 0.9, "timestamp": ... }
                     if (data.status) {
                         updateDashboard(data);
                     }
@@ -310,13 +312,17 @@
                 lockEl.style.border = "1px solid orange";
             }
 
-            // Visual feedback based on status
-            if (data.status === 'MOVE_LEFT') {
-                statusEl.style.color = '#ff0055'; // Red
-            } else if (data.status === 'MOVE_RIGHT') {
-                statusEl.style.color = '#00d4ff'; // Blue
-            } else if (data.status === 'CENTERED') {
-                statusEl.style.color = '#00ff9d'; // Green
+            const s = data.status || '';
+            if (s === 'MOVED_LEFT') {
+                statusEl.style.color = '#ff0055';
+            } else if (s === 'MOVED_RIGHT') {
+                statusEl.style.color = '#00d4ff';
+            } else if (s === 'CENTERED' || s === 'STOPPED') {
+                statusEl.style.color = '#00ff9d';
+            } else if (s === 'SCAN') {
+                statusEl.style.color = '#ffaa00';
+            } else if (s === 'OUT_OF_FRAME') {
+                statusEl.style.color = '#ff0055';
             } else {
                 statusEl.style.color = '#888';
             }

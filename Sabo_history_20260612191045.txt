@@ -1,0 +1,3 @@
+19:10:58 | LOCK_ACQUIRED | sim=0.41
+19:10:58 | MOVE_LEFT | nose_x=0.42
+19:11:00 | LOCK_LOST | Target disappeared

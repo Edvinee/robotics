@@ -119,7 +119,17 @@ class FaceActionDetector:
 class LockState(Enum):
     SEARCHING = 0
     LOCKED = 1
-    # Could add LOST_RECOVERING state if we want hysteresis
+
+
+@dataclass
+class FrameProcessResult:
+    vis: np.ndarray
+    target_face: Optional[object]
+    target_sim: float
+    lock_state: LockState
+    lost_frames: int
+    searching_frames: int
+
 
 class FaceLockSystem:
     def __init__(self, target_name: str, matcher: FaceDBMatcher, detector: Haar5ptDetector):
@@ -133,6 +143,7 @@ class FaceLockSystem:
         
         self.locked_frames = 0
         self.lost_frames = 0
+        self.searching_frames = 0
         self.MAX_LOST_FRAMES = 10  # Tolerance before unlocking
         
         # We need to store the session file name
@@ -160,7 +171,9 @@ class FaceLockSystem:
             f.write(line)
         print(f">> ACTION: {atype} ({details})")
 
-    def process_frame(self, frame: np.ndarray, embedder: ArcFaceEmbedderONNX) -> Tuple[np.ndarray, Optional[object]]:
+    def process_frame(
+        self, frame: np.ndarray, embedder: ArcFaceEmbedderONNX
+    ) -> FrameProcessResult:
         vis = frame.copy()
         H, W = vis.shape[:2]
 
@@ -218,7 +231,10 @@ class FaceLockSystem:
             if target_face is not None:
                 self.state = LockState.LOCKED
                 self.lost_frames = 0
+                self.searching_frames = 0
                 self.log_action("LOCK_ACQUIRED", f"sim={target_sim:.2f}")
+            else:
+                self.searching_frames += 1
 
         # Note: If we just transitioned to LOCKED, we fall through to this block if we use 'if' 
         # But usually we wait for next frame or handle it now. 
@@ -293,9 +309,18 @@ class FaceLockSystem:
 
                 if self.lost_frames > self.MAX_LOST_FRAMES:
                     self.state = LockState.SEARCHING
+                    self.searching_frames = 0
+                    self.lost_frames = 0
                     self.log_action("LOCK_LOST", "Target disappeared")
 
-        return vis, target_face
+        return FrameProcessResult(
+            vis=vis,
+            target_face=target_face,
+            target_sim=target_sim,
+            lock_state=self.state,
+            lost_frames=self.lost_frames,
+            searching_frames=self.searching_frames,
+        )
 
 
 def main():
@@ -322,17 +347,21 @@ def main():
     
     system = FaceLockSystem(args.name, matcher, det)
     
-    cap = cv2.VideoCapture(2)
-    print("Mask Locking System Started. Press 'q' to quit.")
-    
+    try:
+        from .camera import open_camera
+    except ImportError:
+        from src.camera import open_camera
+
+    cap = open_camera()
+    print("Face Locking System Started. Press 'q' to quit.")
+
     while True:
         ok, frame = cap.read()
-        if not ok: break
-        
-        # Mirror the frame (user requested to "remove" the flip, implying they want the opposite of current)
-        # frame = cv2.flip(frame, 1)
-        
-        vis, _ = system.process_frame(frame, embedder)
+        if not ok:
+            break
+
+        result = system.process_frame(frame, embedder)
+        vis = result.vis
         
         cv2.imshow("Face Locking", vis)
         if cv2.waitKey(1) & 0xFF == ord('q'):

@@ -3,10 +3,10 @@
 #include <Servo.h>
 
 // --- Configuration ---
-const char* ssid = "RCA";
-const char* password = "";
+const char* ssid = "EdNet";
+const char* password = "Huawei@123";
 
-const char* mqtt_server = "157.173.101.159"; 
+const char* mqtt_server = "test.mosquitto.org";  // match config/mqtt.json 
 const int mqtt_port = 1883;
 const char* client_id = "esp8266_team213";
 const char* topic_movement = "vision/team213/movement";
@@ -14,7 +14,7 @@ const char* topic_heartbeat = "vision/team213/heartbeat";
 
 // Servo Configuration
 Servo myServo;
-const int servoPin = D5; 
+const int servoPin = 14; 
 int currentAngle = 90;   
 
 // --- Search Mode Variables ---

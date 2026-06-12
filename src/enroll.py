@@ -22,6 +22,7 @@ Controls:
 """
 
 from __future__ import annotations
+import argparse
 import json
 import time
 from dataclasses import dataclass
@@ -29,9 +30,13 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
+from .camera import open_camera
 from .haar_5pt import Haar5ptDetector, align_face_5pt
 from .embed import ArcFaceEmbedderONNX
 
+
+MIN_SAMPLES = 10
+MAX_SAMPLES = 30
 
 # -------------------------
 # Config
@@ -43,6 +48,8 @@ class EnrollConfig:
     save_crops: bool = True
     crops_dir: Path = Path("data/enroll")
     samples_needed: int = 15
+    min_samples: int = MIN_SAMPLES
+    max_samples: int = MAX_SAMPLES
     auto_capture_every_s: float = 0.25
     max_existing_crops: int = 300
     # UI
@@ -103,7 +110,7 @@ def load_existing_samples_from_crops(
     """
     if not cfg.save_crops:
         return []
-    crops = _list_existing_crops(person_dir, cfg.max_existing_crops)
+    crops = _list_existing_crops(person_dir, cfg.max_samples)
     base: List[np.ndarray] = []
     for p in crops:
         img = cv2.imread(str(p))
@@ -132,7 +139,8 @@ def draw_status(
     total = base_count + new_count
     lines = [
         f"ENROLL: {name}",
-        f"Existing: {base_count} | New: {new_count} | Total: {total} / {needed}",
+        f"Existing: {base_count} | New: {new_count} | Total: {total} ({MIN_SAMPLES}-{MAX_SAMPLES} required)",
+        f"Target: {needed} samples recommended",
         f"Auto: {'ON' if auto else 'OFF'} (toggle: a)",
         "SPACE=capture | s=save | r=reset NEW | q=quit",
     ]
@@ -168,10 +176,18 @@ def draw_status(
 # Main
 # -------------------------
 def main():
+    parser = argparse.ArgumentParser(description="Enroll a speaker face profile")
+    parser.add_argument("--name", type=str, default=None, help="Person name to enroll")
+    parser.add_argument("--camera-index", type=int, default=None, help="USB camera index (default: 1)")
+    parser.add_argument("--camera-url", type=str, default=None, help="MJPEG stream URL")
+    args = parser.parse_args()
+
     cfg = EnrollConfig()
     ensure_dirs(cfg)
 
-    name = input("Enter person name to enroll (e.g., Alice): ").strip()
+    name = (args.name or "").strip()
+    if not name:
+        name = input("Enter person name to enroll (e.g., Alice): ").strip()
     if not name:
         print("No name provided. Exiting.")
         return
@@ -200,9 +216,8 @@ def main():
     auto = False
     last_auto = 0.0
 
-    cap = cv2.VideoCapture(2)
-    if not cap.isOpened():
-        raise RuntimeError("Failed to open camera.")
+    indices = (args.camera_index,) if args.camera_index is not None else None
+    cap = open_camera(indices=indices, url=args.camera_url)
 
     cv2.namedWindow(cfg.window_main, cv2.WINDOW_NORMAL)
     cv2.namedWindow(cfg.window_aligned, cv2.WINDOW_NORMAL)
@@ -215,7 +230,8 @@ def main():
         )
 
     print("Tip: stable lighting, move slightly left/right, different expressions.")
-    print("Controls: SPACE=capture, a=auto, s=save, r=reset NEW, q=quit\n")
+    print("Controls: SPACE=capture, a=auto, s=SAVE TO face_db.npz, r=reset NEW, q=quit")
+    print(f"Save requires {cfg.min_samples}-{cfg.max_samples} samples (press s when ready).\n")
 
     t0 = time.time()
     frames = 0
@@ -246,6 +262,7 @@ def main():
                 auto
                 and aligned is not None
                 and (now - last_auto) >= cfg.auto_capture_every_s
+                and len(base_samples) + len(new_samples) < cfg.max_samples
             ):
                 r = emb.embed(aligned)
                 new_samples.append(r.embedding)
@@ -298,6 +315,8 @@ def main():
             if key == ord(" "):
                 if aligned is None:
                     status_msg = "No face detected. Not captured."
+                elif len(base_samples) + len(new_samples) >= cfg.max_samples:
+                    status_msg = f"At max {cfg.max_samples} samples. Save or reset NEW."
                 else:
                     r = emb.embed(aligned)
                     new_samples.append(r.embedding)
@@ -307,11 +326,17 @@ def main():
                         cv2.imwrite(str(fn), aligned)
             if key == ord("s"):
                 total = len(base_samples) + len(new_samples)
-                if total < max(3, cfg.samples_needed // 2):
-                    status_msg = f"Not enough total samples to save (have {total})."
+                if total < cfg.min_samples:
+                    status_msg = (
+                        f"Need at least {cfg.min_samples} samples to save (have {total})."
+                    )
                     continue
-
                 all_samples = base_samples + new_samples
+                if len(all_samples) > cfg.max_samples:
+                    all_samples = all_samples[-cfg.max_samples :]
+                    print(
+                        f"Using most recent {cfg.max_samples} of {total} samples for template."
+                    )
                 template = mean_embedding(all_samples)
                 db[name] = template
 
